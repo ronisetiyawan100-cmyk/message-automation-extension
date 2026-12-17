@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Message Automation</h1>
+    <p id="platform" class="muted">Checking current tab…</p>
+  </header>
+
+  <nav>
+    <button data-tab="templates" class="tab active">Templates</button>
+    <button data-tab="reminders" class="tab">Reminders</button>
+    <button data-tab="data" class="tab">Import / Export</button>
+  </nav>
+
+  <section id="tab-templates">
+    <label>
+      Name for {name}
+      <input id="var-name" type="text" placeholder="e.g. Budi" />
+    </label>
+    <div id="template-list"></div>
+
+    <details>
+      <summary>+ New template</summary>
+      <input id="new-title" type="text" placeholder="Title (e.g. Greeting)" />
+      <textarea id="new-body" rows="4"
+        placeholder="Hi {name}, thanks for your message! Variables: {name} {date} {time}"></textarea>
+      <button id="add-template" class="primary">Save template</button>
+    </details>
+    <p class="muted small">
+      Insert only fills the message box. You review it and press Send yourself —
+      this extension never auto-sends.
+    </p>
+  </section>
+
+  <section id="tab-reminders" hidden>
+    <input id="reminder-text" type="text" placeholder="Remind me to message…" />
+    <input id="reminder-when" type="datetime-local" />
+    <button id="add-reminder" class="primary">Add reminder</button>
+    <div id="reminder-list"></div>
+  </section>
+
+  <section id="tab-data" hidden>
+    <button id="export" class="primary">Export templates (JSON)</button>
+    <label class="file-label">
+      Import templates (JSON)
+      <input id="import" type="file" accept="application/json" />
+    </label>
+    <p class="muted small">
+      Import replaces your current templates. Export first if you want a backup.
+    </p>
+  </section>
+
+  <p id="status" role="status"></p>
+  <script src="popup.js"></script>
+</body>
+</html>
